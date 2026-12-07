@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Bahasa Inggris Kelas 6: Both, Either, Neither</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --secondary: #0ea5e9;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    /* Navigation Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #e2e8f0;
+      padding: 6px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .bg-both { background-color: var(--success); }
+    .bg-either { background-color: var(--secondary); }
+    .bg-neither { background-color: var(--danger); }
+
+    .example-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .example-box p.en {
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .example-box p.id {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Comparison Table */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--primary-dark);
+    }
+
+    /* Quiz Styling */
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .input-group { grid-template-columns: 1fr; }
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .question-card {
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .question-text {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 500px) {
+      .options { grid-template-columns: 1fr; }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .option-label:hover {
+      background: #f1f5f9;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .feedback.correct {
+      background: #d1fae5;
+      color: #065f46;
+      display: block;
+    }
+
+    .feedback.wrong {
+      background: #fee2e2;
+      color: #991b1b;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-warning { background: var(--warning); color: #1e293b; }
+
+    .score-board {
+      text-align: center;
+      padding: 20px;
+      background: #eef2ff;
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      margin-top: 16px;
+      display: none;
+    }
+
+    .score-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>English Grade 6: Both, Either, Neither</h1>
+    <p>Capaian Pembelajaran: Memahami penggunaan dan perbedaan Both, Either, dan Neither</p>
+  </header>
+
+  <div class="container">
+    <!-- Tab Navigasi -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('materi')">1. Materi & Contoh</button>
+      <button class="tab-btn" onclick="switchTab('kuis')">2. Latihan Kuis</button>
+      <button class="tab-btn" onclick="switchTab('tugas')">3. LKPD (Google Docs)</button>
+    </div>
+
+    <!-- BAGIAN 1: MATERI -->
+    <div id="materi" class="section active">
+      <div class="card">
+        <span class="badge bg-both">1. BOTH (Keduanya)</span>
+        <p>Digunakan untuk membicarakan <strong>dua hal/orang secara bersamaan</strong> (bermakna positif / keduanya dipilih). Kata kerja yang mengikuti bersifat <strong>jamak (plural)</strong>.</p>
+        <div class="example-box">
+          <p class="en">"Both Rina and Budi are smart."</p>
+          <p class="id">Artinya: Baik Rina maupun Budi pintar. (Keduanya pintar)</p>
+          <p class="en" style="margin-top:6px;">"I like both apples and oranges."</p>
+          <p class="id">Artinya: Saya suka apel dan jeruk. (Keduanya disukai)</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge bg-either">2. EITHER (Salah Satu dari Keduanya)</span>
+        <p>Digunakan untuk memberikan <strong>pilihan antara dua hal/orang</strong> (salah satu saja, bukan keduanya). Kata kerja mengikuti subjek terdekat (umumnya tunggal).</p>
+        <div class="example-box">
+          <p class="en">"You can choose either tea or coffee."</p>
+          <p class="id">Artinya: Kamu boleh memilih teh atau kopi. (Pilih salah satu)</p>
+          <p class="en" style="margin-top:6px;">"Either Siti or Dani is in the classroom."</p>
+          <p class="id">Artinya: Entah Siti atau Dani ada di dalam kelas.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="badge bg-neither">3. NEITHER (Tidak Keduanya)</span>
+        <p>Digunakan untuk menyatakan <strong>negatif pada dua hal/orang</strong> (bukan yang pertama dan bukan juga yang kedua). Jangan gunakan kata <em>"not"</em> lagi karena <em>neither</em> sudah bermakna tidak.</p>
+        <div class="example-box">
+          <p class="en">"Neither Rudi nor Eko likes spicy food."</p>
+          <p class="id">Artinya: Baik Rudi maupun Eko tidak suka makanan pedas. (Keduanya tidak suka)</p>
+          <p class="en" style="margin-top:6px;">"I want neither the red bag nor the blue bag."</p>
+          <p class="id">Artinya: Saya tidak menginginkan tas merah maupun tas biru.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ringkasan Perbedaan</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Kata Kunci</th>
+                <th>Pasangan Kata</th>
+                <th>Makna</th>
+                <th>Jumlah Pilihan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Both</strong></td>
+                <td>both ... <strong>and</strong> ...</td>
+                <td>Keduanya (Positif)</td>
+                <td>2 dari 2</td>
+              </tr>
+              <tr>
+                <td><strong>Either</strong></td>
+                <td>either ... <strong>or</strong> ...</td>
+                <td>Salah satu (Pilihan)</td>
+                <td>1 dari 2</td>
+              </tr>
+              <tr>
+                <td><strong>Neither</strong></td>
+                <td>neither ... <strong>nor</strong> ...</td>
+                <td>Tidak keduanya (Negatif)</td>
+                <td>0 dari 2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAGIAN 2: KUIS INTERAKTIF -->
+    <div id="kuis" class="section">
+      <div class="card">
+        <h3>Identitas Siswa</h3>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">Isi nama dan kelas sebelum mengerjakan kuis agar nilai tercatat di Google Spreadsheet guru.</p>
+        <div class="input-group">
+          <input type="text" id="studentName" placeholder="Nama Lengkap Siswa..." required />
+          <input type="text" id="studentClass" placeholder="Kelas (Contoh: 6A)..." required />
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <button class="btn btn-primary" onclick="submitQuiz()">Periksa Jawaban & Lihat Skor</button>
+
+        <div id="scoreBoard" class="score-board">
+          <p>Nilai Kamu:</p>
+          <div class="score-number" id="scoreDisplay">0</div>
+          <p id="scoreFeedback" style="margin-bottom: 12px;"></p>
+          <button class="btn btn-success" id="sendSheetBtn" onclick="sendToGoogleSheets()">Kirim Nilai ke Google Spreadsheet Guru</button>
+          <p id="uploadStatus" style="font-size: 0.85rem; margin-top: 8px; color: var(--primary-dark);"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BAGIAN 3: LKPD GOOGLE DOCS -->
+    <div id="tugas" class="section">
+      <div class="card">
+        <h3>Lembar Kerja Peserta Didik (LKPD)</h3>
+        <p style="margin: 10px 0;">Setelah memahami materi dan mengerjakan kuis, silakan buka dokumen tugas berikut untuk berlatih membuat kalimat menggunakan <strong>both, either, dan neither</strong>.</p>
+        
+        <!-- GANTI URL DI BAWAH INI DENGAN LINK GOOGLE DOCS ANDA -->
+        <a href="https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit" target="_blank" class="btn btn-warning">
+          Buka LKPD di Google Dokumen
+        </a>
+
+        <div class="example-box" style="margin-top: 16px;">
+          <p class="en">Petunjuk untuk Siswa:</p>
+          <p class="id">1. Klik tombol di atas untuk membuka Google Dokumen.<br>
+          2. Pilih menu <strong>File &gt; Buat salinan (Make a copy)</strong>.<br>
+          3. Kerjakan latihan di salinan dokumenmu, lalu bagikan link-nya kepada Bapak/Ibu Guru.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // KONFIGURASI GOOGLE SPREADSHEET (APPS SCRIPT)
+    // ==========================================
+    // Tempel URL Web App dari Google Apps Script Anda di bawah ini:
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/GANTI_DENGAN_URL_WEB_APP_ANDA/exec";
+
+    // Data Soal Kuis (10 Soal)
+    const quizData = [
+      {
+        q: "1. _____ my mother and my father are teachers.",
+        options: ["Both", "Either", "Neither", "Or"],
+        answer: 0,
+        explanation: "Pasangan kata 'and' untuk menyatakan keduanya adalah 'Both' (Both ... and ...)."
+      },
+      {
+        q: "2. You can have _____ pizza or burger for lunch. Choose one!",
+        options: ["both", "neither", "either", "and"],
+        answer: 2,
+        explanation: "Ada kata 'or' dan instruksi 'Choose one' (pilih salah satu), maka jawabannya 'either'."
+      },
+      {
+        q: "3. _____ Budi nor Toni came to the party yesterday. Both were sick.",
+        options: ["Both", "Either", "Neither", "And"],
+        answer: 2,
+        explanation: "Pasangan kata 'nor' yang bermakna tidak keduanya adalah 'Neither'."
+      },
+      {
+        q: "4. I don't like swimming, and I don't like running. I like _____ swimming nor running.",
+        options: ["both", "either", "neither", "or"],
+        answer: 2,
+        explanation: "Kalimat bermakna negatif untuk kedua aktivitas dan berpasangan dengan 'nor', jadi gunakan 'neither'."
+      },
+      {
+        q: "5. Both Siska and Ayu _____ very happy today.",
+        options: ["is", "are", "was", "am"],
+        answer: 1,
+        explanation: "Subjek dengan 'Both ... and ...' bersifat jamak (plural), sehingga to be yang tepat adalah 'are'."
+      },
+      {
+        q: "6. We can go to Bali by _____ plane or ship.",
+        options: ["neither", "both", "either", "nor"],
+        answer: 2,
+        explanation: "Memilih salah satu dari dua transportasi berpasangan dengan 'or', sehingga menggunakan 'either'."
+      },
+      {
+        q: "7. She bought _____ a new bag and new shoes at the mall.",
+        options: ["either", "neither", "both", "nor"],
+        answer: 2,
+        explanation: "Ia membeli kedua barang tersebut (dihubungkan kata 'and'), maka gunakan 'both'."
+      },
+      {
+        q: "8. Neither the cat _____ the dog is hungry.",
+        options: ["and", "or", "nor", "but"],
+        answer: 2,
+        explanation: "Pasangan wajib untuk kata 'Neither' adalah 'nor'."
+      },
+      {
+        q: "9. Either Dimas or his brothers _____ going to clean the yard.",
+        options: ["is", "are", "was", "am"],
+        answer: 1,
+        explanation: "Pada pola 'Either ... or ...', kata kerja mengikuti subjek terdekat yaitu 'his brothers' (jamak), maka gunakan 'are'."
+      },
+      {
+        q: "10. 'Do you want milk or juice?' - '_____, thank you. I am full.'",
+        options: ["Both", "Either", "Neither", "And"],
+        answer: 2,
+        explanation: "Karena menolak keduanya ('I am full'), jawaban singkat yang tepat adalah 'Neither'."
+      }
+    ];
+
+    let currentScore = 0;
+
+    // Render Soal ke HTML
+    function loadQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = quizData.map((item, index) => `
+        <div class="question-card">
+          <div class="question-text">${item.q}</div>
+          <div class="options">
+            ${item.options.map((opt, i) => `
+              <label class="option-label">
+                <input type="radio" name="q${index}" value="${i}">
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback" id="fb${index}"></div>
+        </div>
+      `).join("");
+    }
+
+    // Navigasi Tab
+    function switchTab(tabId) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      event.target.classList.add("active");
+    }
+
+    // Cek Jawaban Kuis
+    function submitQuiz() {
+      const name = document.getElementById("studentName").value.trim();
+      const sClass = document.getElementById("studentClass").value.trim();
+
+      if (!name || !sClass) {
+        alert("Mohon isi Nama Lengkap dan Kelas terlebih dahulu!");
+        return;
+      }
+
+      let correctCount = 0;
+
+      quizData.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        const fb = document.getElementById(`fb${index}`);
+
+        if (selected && parseInt(selected.value) === item.answer) {
+          correctCount++;
+          fb.className = "feedback correct";
+          fb.innerHTML = `<strong>Benar!</strong> ${item.explanation}`;
+        } else {
+          fb.className = "feedback wrong";
+          fb.innerHTML = `<strong>Kurang Tepat.</strong> Jawaban: <b>${item.options[item.answer]}</b>. ${item.explanation}`;
+        }
+      });
+
+      currentScore = correctCount * 10;
+      document.getElementById("scoreDisplay").innerText = currentScore;
+      document.getElementById("scoreBoard").style.display = "block";
+      document.getElementById("scoreFeedback").innerText =
+        currentScore >= 80 ? "Hebat! Kamu sudah sangat paham materi ini." : "Tetap semangat! Pelajari kembali pembahasan di atas ya.";
+    }
+
+    // Kirim Data ke Google Spreadsheet
+    function sendToGoogleSheets() {
+      const name = document.getElementById("studentName").value.trim();
+      const sClass = document.getElementById("studentClass").value.trim();
+      const statusEl = document.getElementById("uploadStatus");
+      const btn = document.getElementById("sendSheetBtn");
+
+      if (GOOGLE_SCRIPT_URL.includes("GANTI_DENGAN")) {
+        statusEl.innerText = "Info Guru: URL Google Apps Script belum dipasang di kode.";
+        return;
+      }
+
+      btn.disabled = true;
+      statusEl.innerText = "Sedang mengirim nilai ke Google Spreadsheet...";
+
+      const formData = new FormData();
+      formData.append("nama", name);
+      formData.append("kelas", sClass);
+      formData.append("skor", currentScore);
+      formData.append("waktu", new Date().toLocaleString("id-ID"));
+
+      fetch(GOOGLE_SCRIPT_URL, { method: "POST", body: formData })
+        .then(() => {
+          statusEl.innerText = "Berhasil! Nilai kamu sudah tercatat di Google Spreadsheet.";
+        })
+        .catch(() => {
+          statusEl.innerText = "Gagal mengirim. Periksa koneksi internetmu.";
+          btn.disabled = false;
+        });
+    }
+
+    loadQuiz();
+  </script>
+</body>
+</html>
